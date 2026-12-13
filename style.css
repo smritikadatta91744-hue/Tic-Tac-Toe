@@ -79,15 +79,6 @@ body{
     border: none;
     transition: background 0.3s ease, transform 0.2s ease;
 }
-/* play again button */
-.play-again {
-    background: #28a745;
-    color: white;
-}
-.play-again:hover {
-    background: #218838;
-    transform: scale(1.05);
-}
 /* new game button */
 .new-game {
     background: #dc3545;

@@ -5,7 +5,6 @@ const xScore = document.getElementById("x-score");
 const oScore = document.getElementById("o-score");
 const drawScore = document.getElementById("draw-score");
 
-const playAgainBtn = document.getElementById("play-again");
 const resetBtn = document.getElementById("reset");
 
 let board=["", "", "", "", "", "", "", "", ""];
@@ -45,12 +44,7 @@ function checkWinner() {
         gameOver = true
         score[board[a]]++;
         updateScore();
-
-        // setTimeout(() => {
-        //     if (confirm("Player " + board[a] + " Wins! \nPlay Again?")) {
-        //         resetGame();
-        //     }
-        // }, 200);
+        setTimeout(resetBoard, 1200);
         return;
     }
 }
@@ -60,13 +54,7 @@ if (!board.includes("")) {
 
     score.D++;
     updateScore();
-
-    // setTimeout(() => {
-    //     if (confirm("It's a Draw! \nPlay Again?")) {
-    //         resetGame();
-    //     }
-    // },200);
-    
+    setTimeout(resetBoard, 1200);
 }
 }
 function updateScore() {
@@ -94,9 +82,6 @@ function resetBoard() {
     });
 statusText.textContent ="Player X Turn";
 }
-playAgainBtn.addEventListener("click" , () => {
-    resetBoard();
-});
 resetBtn.addEventListener("click" , () => {
     resetBoard();
     score = {X: 0, O: 0, D: 0};
